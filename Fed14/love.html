@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>She Said YES 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page active">
+    <h1>OMG SHE SAID YESSSSS!!! 💃💖🥹</h1>
+
+    <p class="love-text">
+      You just made my heart explode with happiness 😌💕  
+      This is officially my favorite Valentine’s Day ever.
+    </p>
+
+    <!-- Button to start quiz -->
+    <button class="start-quiz-btn">💌 Let's test how much you know about me! 💌</button>
+
+    <!-- Quiz (hidden initially) -->
+    <div class="quiz" id="quiz" style="display: none;">
+      <h2>💌 How Well Do You Know about me?</h2>
+
+      <div class="question active" data-answer="2">
+        <p>1.Whom Do i love the most 💖</p>
+        <button onclick="selectAnswer(this,1)">Virat Kohil </button>
+        <button onclick="selectAnswer(this,2)">Madhu </button>
+        <button onclick="selectAnswer(this,3)">Josh </button>
+      </div>
+
+      <div class="question" data-answer="3">
+        <p>2. My favorite food 💖</p>
+        <button onclick="selectAnswer(this,1)">Chcicken Biriyani</button>
+        <button onclick="selectAnswer(this,2)">Dal Rice</button>
+        <button onclick="selectAnswer(this,3)">Sambar Rice with Chicken Roast</button>
+      </div>
+
+      <div class="question" data-answer="1">
+        <p>3. Our First date?? 💕</p>
+        <button onclick="selectAnswer(this,1)">Temple</button>
+        <button onclick="selectAnswer(this,2)">Beach</button>
+        <button onclick="selectAnswer(this,3)">Movie</button>
+      </div>
+
+      <div class="quiz-result" id="quizResult">
+  💞 You did EVERYTHING right 💞<br>
+  Just like my heart hoped 🥹❤️
+  <br><br>
+  <button onclick="goToGift()">🎁 Here is a gift for you</button>
+</div>
+
+    </div>
+  </div>
+
+  <!-- JS at the END of body -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const startBtn = document.querySelector(".start-quiz-btn");
+      const quiz = document.getElementById("quiz");
+      const questions = document.querySelectorAll(".question");
+      const result = document.getElementById("quizResult");
+
+      let currentQuestion = 0;
+
+      // Show quiz when button clicked
+      startBtn.addEventListener("click", () => {
+        startBtn.style.display = "none";
+        quiz.style.display = "block";
+        questions[0].classList.add("active");
+      });
+
+      // Quiz function
+      window.selectAnswer = function(button, choice) {
+        const question = questions[currentQuestion];
+
+        // Highlight button
+        button.style.background = "#ff4d6d";
+        button.style.color = "white";
+
+        setTimeout(() => {
+          question.classList.remove("active");
+          currentQuestion++;
+
+          if (currentQuestion < questions.length) {
+            questions[currentQuestion].classList.add("active");
+          } else {
+            result.style.display = "block";
+          }
+        }, 400);
+      }
+    });
+  </script>
+
+  <script>
+  function goToGift() {
+    document.body.classList.add("fade-out");
+    setTimeout(() => {
+      window.location.href = "gift.html";
+    }, 800);
+  }
+</script>
+
+</body>
+</html>
